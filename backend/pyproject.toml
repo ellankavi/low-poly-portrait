@@ -1,0 +1,38 @@
+[project]
+name = "tessellate"
+version = "0.1.0"
+description = "Voronoi stained-glass tessellation that preserves one person's head"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "facenet-pytorch>=2.6",
+    "opencv-python-headless>=4.10",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pillow>=11",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.12",
+    "scipy-stubs~=1.18.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.0",
+    "pytest>=8",
+    "scikit-image>=0.26.0",
+]
+
+[tool.uv]
+# facenet-pytorch 2.6 pins torch<2.3, numpy<2, pillow<10.3; its code works with current versions.
+override-dependencies = [
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "numpy>=2.0",
+    "pillow>=11",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

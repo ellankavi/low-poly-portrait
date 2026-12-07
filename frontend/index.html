@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low-Poly Portrait</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Low-Poly Portrait</h1>
+    <p>Turns a photo into low-poly triangles, except for one person's head.</p>
+  </header>
+
+  <main>
+    <section class="inputs">
+      <label class="drop" id="scene-drop">
+        <input type="file" id="scene-input" accept="image/*" hidden>
+        <img id="scene-preview" alt="" hidden>
+        <span class="hint"><strong>1. Scene photo</strong><span class="sub">The image to tessellate</span></span>
+      </label>
+      <label class="drop" id="face-drop">
+        <input type="file" id="face-input" accept="image/*" hidden>
+        <img id="face-preview" alt="" hidden>
+        <span class="hint"><strong>2. Face photo</strong><span class="sub">A separate photo of the person to keep</span></span>
+      </label>
+    </section>
+
+    <section class="controls">
+      <fieldset>
+        <legend>Head outline</legend>
+        <label>Offset (area ×) <output id="offset-out">1.00</output>
+          <input type="range" id="offset" min="1" max="2" step="0.05" value="1"></label>
+        <label>Control points <output id="points-out">all</output>
+          <input type="range" id="points" min="6" max="64" step="1" value="64" disabled></label>
+        <label>Outline width <output id="outline-out">8</output>
+          <input type="range" id="outline" min="0" max="30" step="1" value="8"></label>
+        <label>Head crop scale <output id="scale-out">2.2</output>
+          <input type="range" id="scale" min="1.6" max="3.2" step="0.1" value="2.2"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Triangles</legend>
+        <label>Vertices <output id="verts-out">1500</output>
+          <input type="range" id="verts" min="200" max="6000" step="100" value="1500"></label>
+        <label>Size falloff <output id="falloff-out">1.0</output>
+          <input type="range" id="falloff" min="0" max="2" step="0.1" value="1"></label>
+        <label>Line width <output id="cellline-out">1</output>
+          <input type="range" id="cellline" min="0" max="5" step="1" value="1"></label>
+      </fieldset>
+      <button id="run" disabled>Tessellate</button>
+    </section>
+
+    <p id="status" role="status"></p>
+
+    <section id="picker" hidden>
+      <p>No face in the scene clearly matches the face photo. Click the person to keep.</p>
+      <canvas id="picker-canvas"></canvas>
+    </section>
+
+    <section id="result" hidden>
+      <div class="toolbar">
+        <label><input type="checkbox" id="show-outline"> Bezier outline</label>
+        <label><input type="checkbox" id="show-faces"> Detected faces</label>
+        <a id="download" download="low-poly-portrait.png">Download PNG</a>
+      </div>
+      <canvas id="result-canvas"></canvas>
+      <p id="match-info" class="muted"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

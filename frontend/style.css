@@ -1,0 +1,68 @@
+:root {
+  --bg: #f6f5f2;
+  --fg: #1d1d1f;
+  --muted: #6b6b70;
+  --card: #ffffff;
+  --line: #d9d7d2;
+  --accent: #2f5bd3;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161618; --fg: #ececee; --muted: #9a9aa0; --card: #222225; --line: #3a3a3e; --accent: #7b9cff; }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+header, main { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 32px; }
+h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.01em; }
+header p, .muted { color: var(--muted); margin: 0; }
+
+.inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0 16px; }
+.drop {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 200px; border: 1.5px dashed var(--line); border-radius: 12px;
+  background: var(--card); cursor: pointer; overflow: hidden; text-align: center;
+}
+.drop.over, .drop:hover { border-color: var(--accent); }
+.drop img { width: 100%; height: 220px; object-fit: contain; }
+.drop img:not([hidden]) + .hint {
+  position: absolute; bottom: 8px; left: 8px; padding: 2px 8px; border-radius: 6px;
+  background: rgb(0 0 0 / 0.6); color: #fff; font-size: 12px; text-align: left;
+}
+.hint .sub { display: block; }
+.drop img:not([hidden]) + .hint .sub { display: none; }
+.hint { color: var(--muted); padding: 16px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+fieldset {
+  display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0; padding: 10px 16px 14px;
+  border: 1px solid var(--line); border-radius: 10px;
+}
+legend { padding: 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.controls output { color: var(--fg); font-variant-numeric: tabular-nums; }
+.controls input[type=range] { width: 150px; accent-color: var(--accent); }
+button {
+  margin-left: auto; padding: 10px 22px; border: 0; border-radius: 8px;
+  background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+}
+button:disabled { opacity: 0.4; cursor: default; }
+
+#status { min-height: 1.5em; margin: 16px 0; color: var(--muted); }
+#status.error { color: #d33; }
+
+canvas { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+#picker canvas { cursor: crosshair; }
+.toolbar { display: flex; gap: 20px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+.toolbar a { margin-left: auto; color: var(--accent); }
+#result, #picker { margin-bottom: 48px; }
+#match-info { margin-top: 8px; font-size: 13px; }
+
+@media (max-width: 640px) {
+  .inputs { grid-template-columns: 1fr; }
+  button { margin-left: 0; width: 100%; }
+}

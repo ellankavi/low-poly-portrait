@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# Model weights (downloaded on first run)
+backend/weights/
+# Personal test photos
+backend/tests/fixtures/*
+!backend/tests/fixtures/.gitkeep
+# Editor settings
+.idea/
