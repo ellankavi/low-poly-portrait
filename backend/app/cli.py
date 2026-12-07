@@ -1,6 +1,6 @@
 """Run the pipeline on two files without the web server.
 
-    uv run python -m app.cli SCENE FACE -o out.png [--cells 1500] [--debug]
+    uv run python -m app.cli SCENE FACE -o out.png [--n-points 1500] [--debug]
 
 --debug also writes out.debug.png: scene with every detected face (score),
 the head mask tinted and the Bezier outline with its control points.
