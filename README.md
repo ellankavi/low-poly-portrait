@@ -140,3 +140,7 @@ frontend/                plain HTML/CSS/JS, no build step
 ## Third-party models
 
 The pretrained weights come from other projects: [facenet-pytorch](https://github.com/timesler/facenet-pytorch) (MTCNN and FaceNet, trained on VGGFace2) and [face-parsing.PyTorch](https://github.com/zllrunning/face-parsing.PyTorch) (BiSeNet, trained on CelebAMask-HQ). The datasets behind these weights have their own terms. Check them before any commercial use.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). This covers the code only, not the pretrained model weights described above.
